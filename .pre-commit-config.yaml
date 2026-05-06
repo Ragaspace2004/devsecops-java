@@ -1,5 +1,5 @@
 repos:
-  # Universal pre-commit hooks
+  # Universal hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
@@ -7,9 +7,55 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-xml
+      - id: check-added-large-files
 
+  # Gitleaks - Secret scanning
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2
     hooks:
       - id: gitleaks
-        args: ["--verbose", "--config=.gitleaks.toml"]
+
+  # Java formatting with Maven (check only - no auto-fix)
+  - repo: local
+    hooks:
+      - id: maven-format
+        name: Maven Format Check
+        entry: bash
+        language: system
+        files: \.java$
+        pass_filenames: false
+        args:
+          - -c
+          - |
+            if command -v mvn >/dev/null 2>&1; then
+              mvn fmt:check || {
+                echo "❌ Formatting issues found. Run: mvn fmt:format"
+                exit 1
+              }
+            else
+              echo "⚠️  Maven not found - skipping format check (will run in CI)"
+            fi
+
+  # Java unit tests (BLOCKS commits if tests fail)
+  - repo: local
+    hooks:
+      - id: maven-test
+        name: Maven Unit Tests (REQUIRED)
+        entry: bash
+        language: system
+        pass_filenames: false
+        always_run: true
+        args:
+          - -c
+          - |
+            if command -v mvn >/dev/null 2>&1; then
+              echo "🧪 Running unit tests..."
+              mvn test || {
+                echo "❌ Tests failed! Fix failing tests before committing."
+                exit 1
+              }
+              echo "✅ All tests passed!"
+            else
+              echo "⚠️  Maven not found - tests will run in CI"
+              exit 1
+            fi
