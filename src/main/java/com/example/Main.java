@@ -4,7 +4,6 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 public class Main {
-
     // SECURITY ISSUE: Hardcoded AWS credentials (will be caught by Gitleaks)
     private static final String AWS_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE";
     private static final String AWS_SECRET_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY";
