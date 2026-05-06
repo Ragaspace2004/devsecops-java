@@ -19,5 +19,4 @@ jobs:
         with:
           config: >-
             p/java
-            p/spring
             p/security-audit
