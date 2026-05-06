@@ -35,3 +35,22 @@ repos:
             else
               echo "Maven not found - skipping format (will run in CI)"
             fi
+
+  # Java unit tests (runs before commit)
+  - repo: local
+    hooks:
+      - id: maven-test
+        name: Maven Unit Tests
+        entry: bash
+        language: system
+        pass_filenames: false
+        always_run: true
+        args:
+          - -c
+          - |
+            if command -v mvn >/dev/null 2>&1; then
+              echo "Running unit tests..."
+              mvn test
+            else
+              echo "Maven not found - tests will run in CI"
+            fi

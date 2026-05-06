@@ -25,7 +25,10 @@ public class Main {
 
     private static void executeCommand(String cmd) {
         try {
-            Runtime.getRuntime().exec(cmd);
+            // SECURITY ISSUE: Command injection - executing user input directly
+            ProcessBuilder pb = new ProcessBuilder("sh", "-c", cmd);
+            Process process = pb.start();
+            process.waitFor();
         } catch (Exception e) {
             e.printStackTrace();
         }

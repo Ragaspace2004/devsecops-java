@@ -35,6 +35,9 @@ jobs:
       - name: Run pre-commit
         run: pre-commit run --all-files --show-diff-on-failure
 
+      - name: Run Maven Tests
+        run: mvn test
+
       - name: Run Maven Checkstyle
         run: mvn checkstyle:check || echo "Checkstyle found issues"
         continue-on-error: true
