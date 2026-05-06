@@ -20,7 +20,18 @@ repos:
     hooks:
       - id: maven-format
         name: Maven Format Check (optional)
-        entry: bash -c 'command -v mvn >/dev/null 2>&1 && mvn com.spotify.fmt:fmt-maven-plugin:format || echo "Maven not found - skipping format (will run in CI)"'
+        entry: bash
         language: system
         files: \.java$
         pass_filenames: false
+        args:
+          - -c
+          - |
+            if command -v mvn >/dev/null 2>&1; then
+              mvn com.spotify.fmt:fmt-maven-plugin:check || {
+                echo "Formatting issues found. Run: mvn com.spotify.fmt:fmt-maven-plugin:format"
+                exit 1
+              }
+            else
+              echo "Maven not found - skipping format (will run in CI)"
+            fi
