@@ -18,5 +18,8 @@ jobs:
         uses: returntocorp/semgrep-action@v1
         with:
           config: >-
+            p/default
             p/java
-            p/security-audit
+            p/findsecbugs
+        env:
+          SEMGREP_RULES: p/default p/java p/findsecbugs

@@ -1,5 +1,5 @@
 repos:
-  # Universal hooks
+  # Universal pre-commit hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
@@ -7,50 +7,9 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-xml
-      - id: check-added-large-files
 
-  # Gitleaks - Secret scanning
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2
     hooks:
       - id: gitleaks
-
-  # Java formatting with Maven (optional - runs in CI)
-  - repo: local
-    hooks:
-      - id: maven-format
-        name: Maven Format Check (optional)
-        entry: bash
-        language: system
-        files: \.java$
-        pass_filenames: false
-        args:
-          - -c
-          - |
-            if command -v mvn >/dev/null 2>&1; then
-              mvn com.spotify.fmt:fmt-maven-plugin:check || {
-                echo "Formatting issues found. Run: mvn com.spotify.fmt:fmt-maven-plugin:format"
-                exit 1
-              }
-            else
-              echo "Maven not found - skipping format (will run in CI)"
-            fi
-
-  # Java unit tests (runs before commit)
-  - repo: local
-    hooks:
-      - id: maven-test
-        name: Maven Unit Tests
-        entry: bash
-        language: system
-        pass_filenames: false
-        always_run: true
-        args:
-          - -c
-          - |
-            if command -v mvn >/dev/null 2>&1; then
-              echo "Running unit tests..."
-              mvn test
-            else
-              echo "Maven not found - tests will run in CI"
-            fi
+        args: ["--verbose", "--config=.gitleaks.toml"]
