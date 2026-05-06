@@ -1,0 +1,17 @@
+# Java Project Code Owners
+
+# Global ownership
+* @your-team
+
+# DevSecOps & CI/CD
+/.github/ @devops-team
+/.pre-commit-config.yaml @devops-team
+/.gitleaks.toml @security-team
+
+# Java configuration
+*.java @java-team
+pom.xml @java-team
+build.gradle @java-team
+
+# Tests
+/src/test/ @qa-team @java-team
