@@ -28,7 +28,7 @@
             <plugin>
                 <groupId>com.spotify.fmt</groupId>
                 <artifactId>fmt-maven-plugin</artifactId>
-                <version>2.23</version>
+                <version>2.29</version>
                 <!-- Format check only - no auto-format on build -->
                 <!-- To check: mvn fmt:check -->
                 <!-- To format: mvn fmt:format -->
